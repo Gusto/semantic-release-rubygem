@@ -77,7 +77,7 @@ describe('when there is no version file', () => {
     const cwd = path.resolve(__dirname, './fixtures/no-version-file');
     await expect(
       verifyConditions({}, { cwd, env: defaultEnv }, { credentialsFile }),
-    ).rejects.toThrow(/^Couldn't find a `version.lib` file.$/);
+    ).rejects.toThrow(/^Couldn't find a `version.rb` file.$/);
   });
 });
 
