@@ -57,7 +57,7 @@ const verifyVersionFile = async cwd => {
   const versionFiles = await glob('lib/**/version.rb', { cwd });
   if (versionFiles.length !== 1) {
     throw new SemanticReleaseError(
-      "Couldn't find a `version.lib` file.",
+      "Couldn't find a `version.rb` file.",
       'ENOVERSIONFILE',
       `A \`version.rb\` file in the \`lib/*\` dir of your project is required to release a Ruby gem.
 
@@ -75,7 +75,7 @@ Please create a \`version.rb\` file with a defined \`VERSION\` constant in your 
       'EINVALIDVERSIONFILE',
       `Your \`version.rb\` file must define a \`VERSION\` constant.
 
-Please define your gem's version a string constant named \`VERSION\` inside your \`version.rb\` file.
+Please define your gem's version as a string constant named \`VERSION\` inside your \`version.rb\` file.
       `,
     );
   }
@@ -89,7 +89,7 @@ const verifyApiKey = async ({ env, credentialsFile }) => {
     throw new SemanticReleaseError(
       'No gem API key specified.',
       'ENOGEMAPIKEY',
-      `A gem host API key must be created and set in the \`GEM_HOST_API_KEY\` environment variable on you CI environment.
+      `A gem host API key must be created and set in the \`GEM_HOST_API_KEY\` environment variable on your CI environment.
 
 You can retrieve an API key either from your \`~/.gem/credentials\` file or in your profile in [RubyGems.org](http://rubygems.org/).
       `,
